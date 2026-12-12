@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>《交错残响》单机版密码</title>
+<style>
+:root{
+  --bg:#0b1020; --bg2:#121933; --card:#161e3a; --card2:#1c2647;
+  --line:#26315a; --txt:#eef1fb; --dim:#98a2c4; --dim2:#6b769c;
+  --pri:#5b8cff; --pri2:#8a6cff; --ok:#2ec7a3; --warn:#ffb020; --bad:#ff5d6c;
+  --r:18px; --sh:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 600px at 80% -10%,#1b2450 0%,transparent 60%),
+             radial-gradient(800px 500px at -10% 20%,#1a1f45 0%,transparent 55%),
+             var(--bg);
+  color:var(--txt); min-height:100dvh;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;align-items:center;gap:12px;padding:6px 2px 16px}
+.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--pri),var(--pri2));box-shadow:var(--sh);font-size:20px}
+h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.5px}
+.sub{font-size:11px;color:var(--dim2);margin-top:2px;letter-spacing:.5px}
+.spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--card2);color:var(--txt);
+  padding:10px 14px;border-radius:12px;font-size:14px;cursor:pointer;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.btn:active{transform:scale(.96)}
+.btn.pri{background:linear-gradient(135deg,var(--pri),var(--pri2));border-color:transparent}
+.btn.gho{background:transparent}
+.btn.sm{padding:7px 11px;font-size:12.5px;border-radius:10px}
+.btn.dan{color:var(--bad);border-color:rgba(255,93,108,.35)}
+.bar{display:flex;gap:8px;margin-bottom:14px}
+.bar .btn{flex:1;justify-content:center}
+
+.list{display:flex;flex-direction:column;gap:12px}
+.item{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);
+  border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.item::after{content:"";position:absolute;inset:0 0 auto;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent)}
+.item.flash{animation:fl .5s ease}
+@keyframes fl{0%{background:rgba(46,199,163,.28)}100%{background:transparent}}
+.top{display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  font-weight:800;font-size:15px;color:#fff;flex:none;letter-spacing:0}
+.meta{flex:1;min-width:0}
+.name{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc{font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.del{border:0;background:transparent;color:var(--dim2);font-size:17px;cursor:pointer;padding:4px 6px;line-height:1}
+.del:active{color:var(--bad)}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:36px;font-weight:700;letter-spacing:7px;margin:12px 0 10px;cursor:pointer;
+  text-align:center;user-select:all;transition:color .2s}
+.code.copying{color:var(--ok)}
+.bot{display:flex;align-items:center;gap:10px}
+.track{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.fill{height:100%;width:0%;border-radius:9px;background:linear-gradient(90deg,var(--ok),var(--pri));transition:width 1s linear}
+.secs{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+.secs b{color:var(--warn)}
+.nexthint{font-size:10.5px;color:var(--dim2);margin-top:8px;display:none}
+
+.empty{text-align:center;padding:70px 20px;color:var(--dim)}
+.empty .ico{font-size:46px;margin-bottom:14px;opacity:.7}
+.empty p{font-size:13.5px;line-height:1.9;margin:0}
+
+.mask{position:fixed;inset:0;background:rgba(4,7,18,.72);backdrop-filter:blur(6px);
+  display:none;align-items:flex-end;z-index:50;padding:10px}
+.mask.on{display:flex}
+.sheet{width:100%;max-width:520px;margin:0 auto;background:linear-gradient(180deg,var(--bg2),#0f1530);
+  border:1px solid var(--line);border-radius:22px 22px 16px 16px;padding:18px 18px 22px;
+  max-height:88dvh;overflow:auto;animation:up .26s cubic-bezier(.3,.8,.3,1)}
+@keyframes up{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
+h2{margin:2px 0 14px;font-size:16.5px;display:flex;align-items:center;gap:8px}
+label{display:block;font-size:12px;color:var(--dim);margin:12px 0 6px;font-weight:600}
+input,select{width:100%;background:#0e1530;border:1px solid var(--line);color:var(--txt);
+  padding:12px 13px;border-radius:12px;font-size:15px;outline:none;font-family:inherit}
+input:focus,select:focus{border-color:var(--pri)}
+input.mono{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.hint{font-size:11px;color:var(--dim2);line-height:1.7;margin-top:7px}
+.err{background:rgba(255,93,108,.12);border:1px solid rgba(255,93,108,.35);color:#ffc2c8;
+  padding:9px 12px;border-radius:10px;font-size:12.5px;margin-top:12px;display:none}
+.acts{display:flex;gap:10px;margin-top:18px}
+.acts .btn{flex:1;justify-content:center;padding:13px}
+.tabs{display:flex;background:#0e1530;border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:4px}
+.tabs div{flex:1;text-align:center;padding:9px;font-size:13px;border-radius:9px;cursor:pointer;color:var(--dim);font-weight:600}
+.tabs div.on{background:var(--card2);color:var(--txt)}
+.drop{border:1.5px dashed var(--line);border-radius:14px;padding:22px;text-align:center;
+  color:var(--dim);font-size:13px;cursor:pointer;margin-top:12px}
+.drop.hot{border-color:var(--pri);background:rgba(91,140,255,.1)}
+#qrfile{display:none}
+video{width:100%;border-radius:14px;background:#000;aspect-ratio:1;object-fit:cover;display:block}
+.scanbox{position:relative}
+.scanbox .frame{position:absolute;inset:14%;border:2px solid rgba(46,199,163,.75);
+  border-radius:16px;pointer-events:none;box-shadow:0 0 0 2000px rgba(4,7,18,.35)}
+.scanmsg{text-align:center;font-size:12.5px;color:var(--dim);margin-top:10px;min-height:18px}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin-bottom:14px}
+summary{cursor:pointer;font-size:13.5px;font-weight:600;padding:12px 0;list-style:none;color:var(--dim)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--pri)}
+details[open] summary::before{content:"▾ "}
+.bk{padding-bottom:14px}
+.uricell{display:flex;gap:8px;align-items:center;background:#0e1530;border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.uricell span{flex:1;font-family:Menlo,monospace;font-size:11px;color:var(--dim);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uricell button{flex:none}
+
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);
+  background:#eef1fb;color:#0b1020;padding:11px 20px;border-radius:30px;font-size:13.5px;
+  font-weight:700;box-shadow:0 8px 26px rgba(0,0,0,.5);opacity:0;pointer-events:none;
+  transition:.25s;z-index:99;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.warnbar{background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.35);color:#ffd894;
+  padding:10px 13px;border-radius:12px;font-size:11.5px;line-height:1.7;margin-bottom:14px}
+footer{text-align:center;font-size:11px;color:var(--dim2);line-height:1.9;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🛡️</div>
+    <div>
+      <h1>《交错残响》单机版密码</h1>
+      <div class="sub">切勿将本站网址分享给其他人</div>
+    </div>
+    <div class="spacer"></div>
+  </header>
+
+  <div id="list" class="list"></div>
+</div>
+
+<div class="mask" id="mAdd">
+  <div class="sheet">
+    <h2>➕ 新增帳號</h2>
+    <div class="tabs" id="addTabs">
+      <div class="on" data-t="uri">掃碼 / 貼上連結</div>
+      <div data-t="manual">手動輸入</div>
+    </div>
+
+    <div id="tabUri">
+      <label>otpauth 連結</label>
+      <input id="iUri" class="mono" placeholder="otpauth://totp/…?secret=…&issuer=…" autocomplete="off" spellcheck="false">
+      <div class="hint">在網站的「開啟兩步驟驗證」頁面，若無法掃描，通常有一段文字連結或金鑰可複製。</div>
+      <div class="drop" id="drop">🖼️ 也可以貼上或拖入 QR Code 圖片<br><span style="font-size:11px;opacity:.7">支援 Ctrl+V 直接貼上</span></div>
+      <input type="file" id="qrfile" accept="image/*">
+    </div>
+
+    <div id="tabManual" style="display:none">
+      <div class="row">
+        <div>
+          <label>服務名稱</label>
+          <input id="iIssuer" placeholder="例如 Google" autocomplete="off">
+        </div>
+        <div>
+          <label>帳號</label>
+          <input id="iName" placeholder="例如 alan@gmail.com" autocomplete="off">
+        </div>
+      </div>
+      <label>金鑰（Secret）</label>
+      <input id="iSecret" class="mono" placeholder="Base32 字元，大小寫與空格都可" autocomplete="off" spellcheck="false">
+      <div class="row">
+        <div>
+          <label>位數</label>
+          <select id="iDigits"><option>6</option><option>8</option></select>
+        </div>
+        <div>
+          <label>週期（秒）</label>
+          <select id="iPeriod"><option>30</option><option>60</option></select>
+        </div>
+        <div>
+          <label>演算法</label>
+          <select id="iAlgo"><option>SHA1</option><option>SHA256</option><option>SHA512</option></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="err" id="addErr"></div>
+    <div class="acts">
+      <button class="btn gho" onclick="Add.close()">取消</button>
+      <button class="btn pri" onclick="Add.submit()">加入</button>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="mScan">
+  <div class="sheet">
+    <h2>📷 掃描 QR Code</h2>
+    <div class="scanbox">
+      <video id="vid" playsinline muted></video>
+      <div class="frame"></div>
+    </div>
+    <div class="scanmsg" id="scanMsg">正在啟動相機…</div>
+    <div class="acts">
+      <button class="btn gho" onclick="Scan.close()">關閉</button>
+      <button class="btn" onclick="Scan.pick()">從相簿選取</button>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="mDel">
+  <div class="sheet" style="max-width:360px">
+    <h2>🗑️ 刪除帳號</h2>
+    <div class="hint" style="font-size:13px">確定要刪除 <b id="delName"></b> 嗎？<br>刪除後金鑰會立刻清除，需重新掃描才能恢復。</div>
+    <div class="acts">
+      <button class="btn gho" onclick="Del.close()">取消</button>
+      <button class="btn dan" onclick="Del.confirm()">確認刪除</button>
+    </div>
+  </div>
+</div>
+
+<div id="impfile" accept=".json,application/json">
+<div class="toast" id="toast"></div>
+
+<script>
+const B32 = {
+  ALPHA: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567',
+  decode(str) {
+    let s = String(str || '').toUpperCase().replace(/[\s=-]/g, '');
+    s = s.replace(/0/g, 'O').replace(/1/g, 'I').replace(/8/g, 'B');
+    let bits = '', out = [];
+    for (const ch of s) {
+      const v = this.ALPHA.indexOf(ch);
+      if (v < 0) throw new Error('金鑰含有無效字元：「' + ch + '」');
+      bits += v.toString(2).padStart(5, '0');
+    }
+    for (let i = 0; i + 8 <= bits.length; i += 8)
+      out.push(parseInt(bits.slice(i, i + 8), 2));
+    return new Uint8Array(out);
+  }
+};
+
+const TOTP = {
+  async hmac(algo, key, msg) {
+    const k = await crypto.subtle.importKey('raw', key, { name: 'HMAC', hash: algo }, false, ['sign']);
+    return new Uint8Array(await crypto.subtle.sign('HMAC', k, msg));
+  },
+  counterBuf(c) {
+    const b = new ArrayBuffer(8); new DataView(b).setUint32(4, c, false); return new Uint8Array(b);
+  },
+  async generate(acc, atTime) {
+    const t = Math.floor((atTime == null ? Date.now() : atTime) / 1000 / acc.period);
+    const mac = await this.hmac('SHA-' + acc.algo.replace('SHA', ''), acc.key, this.counterBuf(t));
+    const off = mac[mac.length - 1] & 0x0f;
+    const bin = ((mac[off] & 0x7f) << 24) | (mac[off + 1] << 16) | (mac[off + 2] << 8) | mac[off + 3];
+    return { code: String(bin % Math.pow(10, acc.digits)).padStart(acc.digits, '0'), counter: t };
+  },
+  remain(acc, now) {
+    const p = acc.period * 1000;
+    return ((p - ((now == null ? Date.now() : now) % p)) / 1000);
+  }
+};
+
+const URI = {
+  parse(text) {
+    let u;
+    try { u = new URL(String(text).trim()); }
+    catch (e) { throw new Error('這不是有效的連結'); }
+    if (!/^otpauth:/i.test(String(text).trim())) throw new Error('連結開頭必須是 otpauth://');
+    if (u.protocol !== 'otpauth:') throw new Error('連結開頭必須是 otpauth://');
+    const type = u.hostname.toLowerCase();
+    if (type !== 'totp' && type !== 'hotp') throw new Error('不支援的類型：' + type + '（只支援 TOTP）');
+    const q = u.searchParams;
+    const secret = q.get('secret');
+    if (!secret) throw new Error('連結裏找不到 secret 金鑰');
+    const label = decodeURIComponent(u.pathname.replace(/^\//, '')).trim();
+    let issuer = q.get('issuer') || '';
+    let name = label;
+    if (label.includes(':')) {
+      const i = label.indexOf(':');
+      issuer = issuer || label.slice(0, i).trim();
+      name = label.slice(i + 1).trim();
+    }
+    const digits = parseInt(q.get('digits') || '6', 10);
+    const period = parseInt(q.get('period') || '30', 10);
+    const algo = (q.get('algorithm') || 'SHA1').toUpperCase().replace(/^SHA-?/, 'SHA');
+    return {
+      type: 'totp', issuer, name: name || issuer || '未命名帳號',
+      secret, digits: [6, 8].includes(digits) ? digits : 6,
+      period: period > 0 ? period : 30,
+      algo: ['SHA1', 'SHA256', 'SHA512'].includes(algo) ? algo : 'SHA1'
+    };
+  },
+  build(acc) {
+    const issuer = String(acc.issuer || '').split(':')[0].trim();
+    const label = encodeURIComponent(issuer && acc.name && !acc.name.startsWith(issuer)
+      ? acc.issuer + ':' + acc.name : (acc.name || acc.issuer));
+    const p = new URLSearchParams({ secret: acc.secret, issuer: issuer || acc.name || '2FA' });
+    if (acc.digits !== 6) p.set('digits', acc.digits);
+    if (acc.period !== 30) p.set('period', acc.period);
+    if (acc.algo !== 'SHA1') p.set('algorithm', acc.algo);
+    return 'otpauth://totp/' + label + '?' + p.toString();
+  }
+};
+
+const AV_COLORS = ['#5b8cff', '#8a6cff', '#2ec7a3', '#ffb020', '#ff5d6c', '#22c1dc', '#f472b6', '#84cc16'];
+const Store = {
+  KEY: 'auth2fa.accounts.v1',
+  all() {
+    try { const a = JSON.parse(localStorage.getItem(this.KEY) || '[]'); return Array.isArray(a) ? a : []; }
+    catch (e) { return []; }
+  },
+  save(list) { localStorage.setItem(this.KEY, JSON.stringify(list)); },
+  add(rec) { const l = this.all(); l.push(rec); this.save(l); },
+  remove(id) { this.save(this.all().filter(a => a.id !== id)); },
+  color(name) {
+    let h = 0; for (const c of String(name || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    return AV_COLORS[h % AV_COLORS.length];
+  },
+  initial(name) {
+    const s = String(name || '?').replace(/^[^0-9A-Za-z\u4e00-\u9fa5]+/, '');
+    return (s ? s[0] : '?').toUpperCase();
+  }
+};
+
+const App = {
+  accounts: [],
+  timers: [],
+
+  boot() {
+    this.accounts = Store.all().map(r => ({ ...r, key: B32.decode(r.secret) }));
+    const preset = [
+      'otpauth://totp/GitHub%3Ajccxoffline?secret=SXCOMCUJ37Z2P6FI&issuer=GitHub'
+    ];
+    for (const link of preset) {
+      try {
+        const p = URI.parse(link);
+        if (this.accounts.some(a => a.secret === p.secret && a.name === p.name)) continue;
+        B32.decode(p.secret);
+        const rec = { id: 'a' + Date.now() + Math.random().toString(36).slice(2, 6), ...p };
+        Store.add(rec);
+        this.accounts.push({ ...rec, key: B32.decode(rec.secret) });
+      } catch (e) {}
+    }
+    this.render();
+    setInterval(() => this.tick(), 200);
+    Add.bind();
+    Scan.bind();
+    document.addEventListener('paste', e => {
+      if (!document.getElementById('mAdd').classList.contains('on')) return;
+      const t = (e.clipboardData || window.clipboardData).files;
+      if (t && t.length && t[0].type.startsWith('image/')) Add.readImage(t[0]);
+    });
+  },
+
+  render() {
+    const box = document.getElementById('list');
+    if (!this.accounts.length) {
+      box.innerHTML = `<div class="empty"><div class="ico">🔐</div>
+        <p>无法获取密码<br>请使用浏览器进入网页<br>
+        <span style="font-size:11.5px;color:var(--dim2)">推荐使用Microsoft Edge或Google Chrome浏览器</span></p></div>`;
+      return;
+    }
+    box.innerHTML = this.accounts.map(a => `
+      <div class="item" id="it_${a.id}">
+        <div class="top">
+          <div class="av" style="background:${Store.color(a.issuer || a.name)}">${Store.initial(a.issuer || a.name)}</div>
+          <div class="meta">
+            <div class="name">${this.esc((String(a.issuer || '').split(':')[0].trim()) || '未命名服務')}</div>
+            <div class="acc">${this.esc(a.name || '')}${a.digits !== 6 || a.period !== 30 || a.algo !== 'SHA1'
+              ? ' · ' + a.digits + '位/' + a.period + '秒/' + a.algo : ''}</div>
+          </div>
+        </div>
+        <div class="code" id="cd_${a.id}" onclick="App.copy('${a.id}')">--------</div>
+        <div class="bot">
+          <div class="track"><div class="fill" id="fl_${a.id}"></div></div>
+          <div class="secs" id="sc_${a.id}">-- 秒</div>
+        </div>
+      </div>`).join('');
+    this.tick(true);
+  },
+
+  esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); },
+
+  async tick(force) {
+    const now = Date.now();
+    for (const a of this.accounts) {
+      const last = a._c;
+      const c = Math.floor(now / 1000 / a.period);
+      if (force || c !== last) {
+        a._c = c;
+        try {
+          const { code } = await TOTP.generate(a, now);
+          const el = document.getElementById('cd_' + a.id);
+          if (el && el.textContent !== code) {
+            el.textContent = code;
+            if (!force && last != null) {
+              const card = document.getElementById('it_' + a.id);
+              card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+            }
+          }
+        } catch (e) {
+          const el = document.getElementById('cd_' + a.id);
+          if (el) el.textContent = '錯誤';
+        }
+      }
+      const r = TOTP.remain(a, now);
+      const fl = document.getElementById('fl_' + a.id), sc = document.getElementById('sc_' + a.id);
+      if (fl) fl.style.width = (r / a.period * 100) + '%';
+      if (sc) sc.innerHTML = r <= 5 ? '<b>' + r.toFixed(0) + ' 秒</b>' : r.toFixed(0) + ' 秒';
+    }
+  },
+
+  async copy(id) {
+    const a = this.accounts.find(x => x.id === id); if (!a) return;
+    const { code } = await TOTP.generate(a, Date.now());
+    const el = document.getElementById('cd_' + id);
+    const done = () => {
+      el.classList.add('copying');
+      toast('已复制 ' + code);
+      setTimeout(() => el.classList.remove('copying'), 900);
+    };
+    try {
+      await navigator.clipboard.writeText(code); done();
+    } catch (e) {
+      const t = document.createElement('textarea');
+      t.value = code; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); }
+      catch (e2) { toast('複製失敗，請長按驗證碼手動選取'); }
+      document.body.removeChild(t);
+    }
+  }
+};
+
+const Add = {
+  mode: 'uri',
+  bind() {
+    document.getElementById('addTabs').addEventListener('click', e => {
+      const d = e.target.closest('div[data-t]'); if (!d) return;
+      this.mode = d.dataset.t;
+      document.querySelectorAll('#addTabs div').forEach(x => x.classList.toggle('on', x === d));
+      document.getElementById('tabUri').style.display = this.mode === 'uri' ? '' : 'none';
+      document.getElementById('tabManual').style.display = this.mode === 'manual' ? '' : 'none';
+      this.hideErr();
+    });
+    const drop = document.getElementById('drop');
+    ['dragenter', 'dragover'].forEach(n => drop.addEventListener(n, e => { e.preventDefault(); drop.classList.add('hot'); }));
+    ['dragleave', 'drop'].forEach(n => drop.addEventListener(n, e => { e.preventDefault(); drop.classList.remove('hot'); }));
+    drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) this.readImage(f); });
+    drop.addEventListener('click', () => document.getElementById('qrfile').click());
+    document.getElementById('qrfile').addEventListener('change', e => { if (e.target.files[0]) this.readImage(e.target.files[0]); e.target.value = ''; });
+    document.getElementById('iUri').addEventListener('keydown', e => { if (e.key === 'Enter') this.submit(); });
+  },
+  open() { this.hideErr(); show('mAdd'); setTimeout(() => document.getElementById('iUri').focus(), 260); },
+  close() { hide('mAdd'); },
+  hideErr() { const e = document.getElementById('addErr'); e.style.display = 'none'; e.textContent = ''; },
+  showErr(m) { const e = document.getElementById('addErr'); e.textContent = '⚠️ ' + m; e.style.display = 'block'; },
+
+  readImage(file) {
+    const fr = new FileReader();
+    fr.onload = () => this.decodeQr(fr.result, '圖片裏找不到 QR Code，請換一張試試');
+    fr.readAsDataURL(file);
+  },
+  decodeQr(src, failMsg) {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const c = document.createElement('canvas');
+        const n = Math.min(3, 1400 / Math.max(img.width, img.height) || 1);
+        c.width = img.width * n; c.height = img.height * n;
+        const x = c.getContext('2d', { willReadFrequently: true });
+        x.imageSmoothingEnabled = false;
+        x.drawImage(img, 0, 0, c.width, c.height);
+        const d = x.getImageData(0, 0, c.width, c.height);
+        let code = null;
+        if (window.jsQR) { const r = jsQR(d.data, d.width, d.height, { inversionAttempts: 'attemptBoth' }); code = r && r.data; }
+        if (!code) { this.showErr(failMsg); return; }
+        if (/^data:image/i.test(code)) { this.showErr('掃到的是圖片連結，不是驗證碼 QR'); return; }
+        document.getElementById('iUri').value = code;
+        this.hideErr();
+        toast('已讀取，請按「加入」');
+      } catch (e) { this.showErr('讀取圖片失敗：' + e.message); }
+    };
+    img.onerror = () => this.showErr('這不是可讀取的圖片');
+    img.src = src;
+  },
+
+  submit() {
+    try {
+      let raw;
+      if (this.mode === 'uri') {
+        raw = document.getElementById('iUri').value.trim();
+        if (!raw) throw new Error('請先貼上 otpauth 連結，或改用「手動輸入」');
+      } else {
+        const issuer = document.getElementById('iIssuer').value.trim();
+        const name = document.getElementById('iName').value.trim();
+        const secret = document.getElementById('iSecret').value.trim();
+        if (!secret) throw new Error('請填入金鑰');
+        if (!issuer && !name) throw new Error('請至少填寫服務名稱或帳號');
+        raw = URI.build({
+          issuer, name, secret,
+          digits: +document.getElementById('iDigits').value,
+          period: +document.getElementById('iPeriod').value,
+          algo: document.getElementById('iAlgo').value
+        });
+      }
+      const p = URI.parse(raw);
+      B32.decode(p.secret);
+      const rec = { id: 'a' + Date.now() + Math.random().toString(36).slice(2, 6), ...p };
+      Store.add(rec);
+      App.accounts.push({ ...rec, key: B32.decode(rec.secret) });
+      App.render();
+      this.close();
+      ['iUri', 'iIssuer', 'iName', 'iSecret'].forEach(i => document.getElementById(i).value = '');
+      toast('已加入「' + (rec.issuer || rec.name) + '」');
+    } catch (e) {
+      this.showErr(e.message || '加入失敗');
+    }
+  }
+};
+
+const Scan = {
+  stream: null, raf: null, codeReader: null, own: false,
+
+  bind() {
+    if (window.BarcodeDetector) this.det = new BarcodeDetector({ formats: ['qr_code'] });
+  },
+  open() {
+    show('mScan');
+    document.getElementById('scanMsg').textContent = '正在啟動相機…';
+    const start = () => this.startCamera();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      this.msg('這個環境無法使用相機，請改用「手動輸入」或「從相簿選取」'); return;
+    }
+    if (location.protocol === 'file:') this.msg('提示：用 file:// 開啟時部分瀏覽器會封鎖相機，若黑畫面請改用相簿選取');
+    start();
+  },
+  close() { hide('mScan'); this.stop(); },
+  msg(t) { document.getElementById('scanMsg').textContent = t; },
+
+  async startCamera() {
+    try {
+      this.stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 } }, audio: false
+      });
+      const v = document.getElementById('vid');
+      v.srcObject = this.stream;
+      await v.play();
+      this.own = true;
+      this.msg('把 QR Code 對準方框，偵測成功會自動加入');
+      this.loop();
+    } catch (e) {
+      let m = '相機啟動失敗';
+      if (e.name === 'NotAllowedError' || e.name === 'SecurityError') m = '相機權限被拒絕，請在網址列權限設定裏允許相機';
+      else if (e.name === 'NotFoundError') m = '找不到相機裝置，請改用「從相簿選取」';
+      else if (location.protocol !== 'https:' && location.hostname !== 'localhost') m = '瀏覽器只在 HTTPS 或 localhost 下開放相機，請改用相簿選取';
+      else m += '：' + (e.message || e.name);
+      this.msg(m);
+    }
+  },
+  stop() {
+    this.own = false;
+    if (this.raf) cancelAnimationFrame(this.raf), this.raf = null;
+    if (this.stream) { this.stream.getTracks().forEach(t => t.stop()); this.stream = null; }
+    const v = document.getElementById('vid'); if (v) v.srcObject = null;
+  },
+
+  loop() {
+    if (!this.own) return;
+    const v = document.getElementById('vid');
+    if (v.readyState >= 2 && v.videoWidth) {
+      if (this.det) {
+        this.det.detect(v).then(rs => {
+          if (rs && rs.length && this.own) this.hit(rs[0].rawValue);
+        }).catch(() => {});
+      } else if (window.jsQR && !this.cv) {
+        this.cv = document.createElement('canvas');
+        this.cx = this.cv.getContext('2d', { willReadFrequently: true });
+      }
+      if (this.cv && this.own) {
+        this.cv.width = v.videoWidth; this.cv.height = v.videoHeight;
+        this.cx.drawImage(v, 0, 0);
+        const d = this.cx.getImageData(0, 0, this.cv.width, this.cv.height);
+        const r = jsQR(d.data, d.width, d.height, { inversionAttempts: 'dontInvert' });
+        if (r && r.data && this.own) this.hit(r.data);
+      }
+    }
+    this.raf = requestAnimationFrame(() => this.loop());
+  },
+
+  hit(text) {
+    if (!this.own) return;
+    this.stop();
+    hide('mScan');
+    try {
+      const p = URI.parse(text);
+      B32.decode(p.secret);
+      const rec = { id: 'a' + Date.now() + Math.random().toString(36).slice(2, 6), ...p };
+      Store.add(rec);
+      App.accounts.push({ ...rec, key: B32.decode(rec.secret) });
+      App.render();
+      toast('已加入「' + (rec.issuer || rec.name) + '」');
+    } catch (e) {
+      this.msg('');
+      Add.open();
+      document.getElementById('iUri').value = text;
+      Add.showErr('掃到了，但內容無法使用：' + e.message);
+    }
+  },
+
+  pick() {
+    const f = document.createElement('input');
+    f.type = 'file'; f.accept = 'image/*';
+    f.onchange = () => { if (f.files[0]) { hide('mScan'); this.stop(); Add.open(); Add.readImage(f.files[0]); } };
+    f.click();
+  }
+};
+
+const Del = {
+  id: null,
+  open(id) {
+    const a = App.accounts.find(x => x.id === id); if (!a) return;
+    this.id = id;
+    document.getElementById('delName').textContent = (a.issuer ? a.issuer + ' · ' : '') + a.name;
+    show('mDel');
+  },
+  close() { hide('mDel'); },
+  confirm() {
+    if (!this.id) return;
+    Store.remove(this.id);
+    App.accounts = App.accounts.filter(x => x.id !== this.id);
+    App.render();
+    this.close();
+    toast('已刪除');
+  }
+};
+
+const Backup = {
+  exportAll() {
+    const list = Store.all();
+    if (!list.length) { toast('還沒有帳號可以備份'); return; }
+    const data = { app: 'auth2fa', version: 1, exportedAt: new Date().toISOString(), accounts: list };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '2fa-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    this.renderList();
+    toast('已匯出 ' + list.length + ' 個帳號');
+  },
+  importAll() { document.getElementById('impfile').click(); },
+  renderList() {
+    const box = document.getElementById('bklist');
+    const list = Store.all();
+    if (!list.length) { box.innerHTML = ''; return; }
+    box.innerHTML = list.map(a => `
+      <div class="uricell" style="cursor:pointer" onclick="Backup.copyUri('${a.id}')">
+        <span>${App.esc((a.issuer ? a.issuer + '：' : '') + a.name)}　—　${App.esc(URI.build(a).slice(0, 42))}…</span>
+        <button class="btn sm">複製連結</button>
+      </div>`).join('') +
+      `<div style="text-align:right;margin-top:6px"><button class="btn sm dan" onclick="Backup.wipe()">清空全部帳號</button></div>`;
+  },
+  async copyUri(id) {
+    const a = Store.all().find(x => x.id === id); if (!a) return;
+    const u = URI.build(a);
+    try { await navigator.clipboard.writeText(u); toast('備份連結已複製'); }
+    catch (e) {
+      const t = document.createElement('textarea'); t.value = u; t.style.position = 'fixed'; t.style.opacity = 0;
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); toast('備份連結已複製'); } catch (e2) { toast('複製失敗'); }
+      document.body.removeChild(t);
+    }
+  },
+  wipe() {
+    if (!confirm('確定清掉這台裝置上的所有帳號？')) return;
+    localStorage.removeItem(Store.KEY);
+    App.accounts = []; App.render(); this.renderList();
+    toast('已清空');
+  }
+};
+document.getElementById('impfile').addEventListener('change', function () {
+  const f = this.files[0]; if (!f) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    this.value = '';
+    try {
+      const d = JSON.parse(fr.result);
+      const list = Array.isArray(d) ? d : d.accounts;
+      if (!Array.isArray(list)) throw new Error('檔案格式不對');
+      const have = new Set(Store.all().map(a => a.secret + '|' + a.name));
+      let n = 0;
+      for (const r of list) {
+        if (!r || !r.secret) continue;
+        const p = URI.parse(URI.build({
+          issuer: r.issuer || '', name: r.name || '', secret: r.secret,
+          digits: r.digits || 6, period: r.period || 30, algo: r.algo || 'SHA1'
+        }));
+        if (have.has(p.secret + '|' + p.name)) continue;
+        B32.decode(p.secret);
+        const rec = { id: 'a' + Date.now() + Math.random().toString(36).slice(2, 6), ...p };
+        Store.add(rec); App.accounts.push({ ...rec, key: B32.decode(rec.secret) }); n++;
+      }
+      App.render(); Backup.renderList();
+      toast(n ? '已還原 ' + n + ' 個帳號' : '沒有新帳號（可能都已在清單裏）');
+    } catch (e) { alert('還原失敗：' + e.message); }
+  };
+  fr.readAsText(f);
+});
+
+function show(id) { document.getElementById(id).classList.add('on'); }
+function hide(id) { document.getElementById(id).classList.remove('on'); }
+let tt;
+function toast(m) {
+  const t = document.getElementById('toast');
+  t.textContent = m; t.classList.add('on');
+  clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1900);
+}
+document.querySelectorAll('.mask').forEach(m => m.addEventListener('click', e => {
+  if (e.target === m) { m.classList.remove('on'); if (m.id === 'mScan') Scan.stop(); }
+}));
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.mask.on').forEach(m => { m.classList.remove('on'); if (m.id === 'mScan') Scan.stop(); });
+});
+setInterval(() => { if (!document.hidden) App.tick(true); }, 60 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) App.tick(true); });
+
+App.boot();
+Backup.renderList();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" onerror="window.__jsqrFailed=1"></script>
+</body>
+</html>
